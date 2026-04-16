@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMÈ — Tienda Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf7f2;
+  --bg2: #f2ece2;
+  --surface: #ffffff;
+  --ink: #1a1410;
+  --ink2: #4a3f35;
+  --muted: #9e8f82;
+  --rose: #e8634a;
+  --rose-lt: #fbe8e3;
+  --rose-dk: #c94e38;
+  --gold: #c9963a;
+  --green: #3a7a5a;
+  --border: #e8e0d4;
+  --shadow: 0 4px 24px rgba(26,20,16,0.08);
+  --shadow-lg: 0 16px 48px rgba(26,20,16,0.14);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--rose);border-radius:3px;}
+
+/* ── NAV ── */
+.topbar{background:var(--ink);color:#fff;text-align:center;padding:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;}
+.topbar span{color:var(--gold);}
+nav{position:sticky;top:0;z-index:200;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;box-shadow:0 2px 12px rgba(26,20,16,.05);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:28px;font-style:italic;color:var(--ink);letter-spacing:.02em;}
+.nav-logo span{color:var(--rose);}
+.nav-cats{display:flex;gap:32px;list-style:none;}
+.nav-cats button{background:none;border:none;font-family:'Outfit',sans-serif;font-size:13px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:4px 0;border-bottom:2px solid transparent;transition:all .3s;}
+.nav-cats button:hover,.nav-cats button.active{color:var(--ink);border-bottom-color:var(--rose);}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:24px;padding:8px 16px;font-size:13px;color:var(--muted);}
+.search-box input{background:none;border:none;outline:none;font-family:'Outfit',sans-serif;font-size:13px;color:var(--ink);width:140px;}
+.cart-btn{position:relative;background:var(--rose);color:#fff;border:none;width:44px;height:44px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .3s,transform .2s;}
+.cart-btn:hover{background:var(--rose-dk);transform:scale(1.05);}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--ink);color:#fff;font-size:10px;font-weight:600;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;}
+
+/* ── HERO ── */
+.hero{background:var(--ink);color:#fff;padding:80px 40px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;overflow:hidden;position:relative;}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,99,74,.25),transparent 70%);pointer-events:none;}
+.hero-tag{display:inline-block;background:var(--rose);color:#fff;font-size:10px;letter-spacing:.25em;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:24px;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(40px,5vw,68px);font-weight:700;line-height:1.05;margin-bottom:20px;}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.6);line-height:1.8;max-width:400px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-fill{background:var(--rose);color:#fff;border:none;padding:14px 32px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:all .3s;}
+.btn-fill:hover{background:var(--rose-dk);transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,99,74,.4);}
+.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:14px 32px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:all .3s;}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.05);}
+.hero-badges{display:flex;gap:28px;margin-top:40px;}
+.h-badge{text-align:center;}
+.h-badge strong{display:block;font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);}
+.h-badge span{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;}
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:28px 20px;text-align:center;backdrop-filter:blur(10px);transition:transform .3s;}
+.hero-card:hover{transform:translateY(-4px);}
+.hero-card .emoji{font-size:48px;margin-bottom:12px;display:block;}
+.hero-card p{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:4px;}
+.hero-card strong{font-size:17px;color:#fff;}
+.hero-card.featured{grid-column:1/-1;display:flex;align-items:center;gap:24px;text-align:left;padding:24px 28px;}
+.hero-card.featured .emoji{font-size:56px;margin:0;}
+
+/* ── TICKER ── */
+.ticker{background:var(--rose);padding:10px 0;overflow:hidden;white-space:nowrap;}
+.ticker-track{display:inline-flex;animation:tick 22s linear infinite;}
+.tick-item{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#fff;padding:0 36px;font-weight:500;}
+.tick-sep{color:rgba(255,255,255,.5);}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── MAIN ── */
+main{max-width:1240px;margin:0 auto;padding:60px 40px;}
+
+/* ── SECTION HEADER ── */
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;}
+.s-tag{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin-bottom:8px;}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.1;}
+.s-title em{font-style:italic;color:var(--muted);}
+.s-link{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .3s,border-color .3s;}
+.s-link:hover{color:var(--rose);border-color:var(--rose);}
+
+/* ── FILTERS ── */
+.filters{display:flex;gap:10px;margin-bottom:36px;flex-wrap:wrap;}
+.filter-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:8px 18px;border-radius:24px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.filter-btn:hover,.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+/* ── PRODUCT GRID ── */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;}
+.prod-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .35s,box-shadow .35s;cursor:pointer;}
+.prod-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.prod-img{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:80px;}
+.prod-img .badge-new{position:absolute;top:12px;left:12px;background:var(--rose);color:#fff;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:12px;}
+.prod-img .badge-sale{position:absolute;top:12px;left:12px;background:var(--gold);color:#fff;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:12px;}
+.prod-img .wishlist{position:absolute;top:12px;right:12px;background:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .3s;box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.prod-img .wishlist:hover{background:var(--rose-lt);transform:scale(1.1);}
+.prod-img .wishlist.active{background:var(--rose-lt);}
+.prod-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(26,20,16,.7),transparent);padding:16px;opacity:0;transition:opacity .3s;display:flex;gap:8px;}
+.prod-card:hover .prod-overlay{opacity:1;}
+.q-add{flex:1;background:var(--rose);color:#fff;border:none;padding:10px;border-radius:8px;font-family:'Outfit',sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.q-add:hover{background:var(--rose-dk);}
+.prod-info{padding:18px 20px 20px;}
+.prod-cat{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.prod-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:4px;line-height:1.3;}
+.prod-desc{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6;}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;}
+.prod-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--rose);}
+.prod-price-old{font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px;font-family:'Outfit',sans-serif;font-weight:300;}
+.prod-stars{font-size:12px;color:var(--gold);letter-spacing:1px;}
+
+/* ── FEATURES STRIP ── */
+.feat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:70px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.feat-item{padding:32px 24px;text-align:center;border-right:1px solid var(--border);}
+.feat-item:last-child{border-right:none;}
+.feat-icon{font-size:32px;margin-bottom:12px;}
+.feat-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:6px;}
+.feat-txt{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* ── CART SIDEBAR ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(26,20,16,.5);z-index:500;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px);}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-sidebar{position:fixed;top:0;right:0;height:100%;width:420px;background:var(--surface);z-index:501;transform:translateX(100%);transition:transform .4s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(26,20,16,.15);}
+.cart-sidebar.open{transform:translateX(0);}
+.cart-hdr{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.cart-hdr h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;}
+.cart-hdr h2 span{color:var(--rose);}
+.close-btn{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);transition:color .3s;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;}
+.close-btn:hover{color:var(--ink);background:var(--bg2);}
+.cart-body{flex:1;overflow-y:auto;padding:20px 28px;}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:var(--muted);}
+.cart-empty .e-icon{font-size:64px;margin-bottom:16px;opacity:.5;}
+.cart-empty p{font-size:15px;margin-bottom:6px;}
+.cart-empty small{font-size:12px;}
+.cart-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);}
+.ci-img{width:72px;height:72px;background:var(--bg2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;}
+.ci-info{flex:1;}
+.ci-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:2px;}
+.ci-cat{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+.ci-controls{display:flex;align-items:center;gap:12px;margin-top:10px;}
+.qty-btn{background:var(--bg2);border:none;width:26px;height:26px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background .2s;color:var(--ink);}
+.qty-btn:hover{background:var(--border);}
+.qty-num{font-weight:600;font-size:14px;min-width:20px;text-align:center;}
+.ci-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;margin-left:auto;transition:color .3s;}
+.ci-del:hover{color:var(--rose);}
+.ci-price{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--rose);text-align:right;flex-shrink:0;}
+.cart-ftr{padding:20px 28px;border-top:1px solid var(--border);}
+.cart-totals{margin-bottom:16px;}
+.cart-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:4px 0;}
+.cart-row.total{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);border-top:1px solid var(--border);margin-top:8px;padding-top:12px;}
+.cart-row.total span{color:var(--rose);}
+.checkout-btn{width:100%;background:var(--rose);color:#fff;border:none;padding:16px;border-radius:12px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-bottom:10px;}
+.checkout-btn:hover{background:var(--rose-dk);transform:translateY(-1px);box-shadow:0 8px 24px rgba(232,99,74,.35);}
+.pay-icons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.pay-icon-sm{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.05em;}
+
+/* ── PAYMENT MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,20,16,.6);z-index:600;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(6px);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:24px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);transform:scale(.95);transition:transform .3s;margin:16px;}
+.modal-overlay.open .modal{transform:scale(1);}
+.modal-hdr{padding:28px 32px 0;display:flex;justify-content:space-between;align-items:flex-start;}
+.modal-hdr h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;}
+.modal-hdr p{font-size:12px;color:var(--muted);margin-top:4px;}
+.modal-body{padding:28px 32px 32px;}
+
+/* Steps */
+.steps{display:flex;gap:0;margin-bottom:32px;}
+.step{flex:1;text-align:center;position:relative;}
+.step::after{content:'';position:absolute;top:16px;left:50%;width:100%;height:2px;background:var(--border);z-index:0;}
+.step:last-child::after{display:none;}
+.step-circle{width:32px;height:32px;border-radius:50%;background:var(--bg2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;margin:0 auto 8px;position:relative;z-index:1;transition:all .3s;}
+.step.done .step-circle{background:var(--green);border-color:var(--green);color:#fff;}
+.step.active .step-circle{background:var(--rose);border-color:var(--rose);color:#fff;}
+.step-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.step.active .step-label{color:var(--rose);}
+
+/* Method selector */
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;}
+.pay-method{border:2px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:all .3s;background:var(--surface);}
+.pay-method:hover{border-color:var(--rose);background:var(--rose-lt);}
+.pay-method.selected{border-color:var(--rose);background:var(--rose-lt);}
+.pm-top{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.pm-logo{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;font-family:'Outfit',sans-serif;}
+.pm-name{font-weight:600;font-size:14px;}
+.pm-sub{font-size:11px;color:var(--muted);}
+.pm-nequi .pm-logo{background:#6B2D8B;color:#fff;font-size:13px;}
+.pm-bancolombia .pm-logo{background:#FFCD00;color:#1a1410;font-size:12px;}
+.pm-daviplata .pm-logo{background:#E30613;color:#fff;font-size:11px;}
+.pm-pse .pm-logo{background:#003DA5;color:#fff;font-size:12px;}
+.pm-card .pm-logo{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:18px;}
+.pm-efectivo .pm-logo{background:#2d7a2d;color:#fff;font-size:18px;}
+
+/* Form fields */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-row.full{grid-template-columns:1fr;}
+.field label{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.field input,.field select{width:100%;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;font-family:'Outfit',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:border-color .3s;}
+.field input:focus,.field select:focus{border-color:var(--rose);}
+.field select{cursor:pointer;}
+
+/* Nequi flow */
+.nequi-box{background:linear-gradient(135deg,#6B2D8B,#9B3DB8);border-radius:16px;padding:28px;text-align:center;color:#fff;margin-bottom:20px;}
+.nequi-box .n-icon{font-size:48px;margin-bottom:12px;}
+.nequi-box h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;}
+.nequi-box p{font-size:13px;opacity:.85;margin-bottom:20px;line-height:1.6;}
+.nequi-phone{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:12px 16px;font-family:'Outfit',sans-serif;font-size:14px;color:#fff;outline:none;width:100%;text-align:center;font-weight:500;}
+.nequi-phone::placeholder{color:rgba(255,255,255,.6);}
+.nequi-btn{width:100%;background:#fff;color:#6B2D8B;border:none;padding:13px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;margin-top:14px;transition:all .3s;}
+.nequi-btn:hover{background:#f0e6f8;}
+
+/* Bancolombia flow */
+.banco-box{background:linear-gradient(135deg,#FFCD00,#FFB800);border-radius:16px;padding:28px;text-align:center;color:#1a1410;margin-bottom:20px;}
+.banco-box .n-icon{font-size:48px;margin-bottom:12px;}
+.banco-box h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;}
+.banco-box p{font-size:13px;opacity:.75;margin-bottom:20px;line-height:1.6;}
+.banco-btn{width:100%;background:var(--ink);color:#FFCD00;border:none;padding:13px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;margin-top:14px;transition:all .3s;}
+.banco-btn:hover{background:#2a2018;}
+
+/* Daviplata */
+.davi-box{background:linear-gradient(135deg,#E30613,#B8050F);border-radius:16px;padding:28px;text-align:center;color:#fff;margin-bottom:20px;}
+.davi-box .n-icon{font-size:48px;margin-bottom:12px;}
+.davi-box h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;}
+.davi-box p{font-size:13px;opacity:.85;margin-bottom:20px;line-height:1.6;}
+.davi-input{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:12px 16px;font-family:'Outfit',sans-serif;font-size:14px;color:#fff;outline:none;width:100%;text-align:center;font-weight:500;}
+.davi-input::placeholder{color:rgba(255,255,255,.6);}
+.davi-btn{width:100%;background:#fff;color:#E30613;border:none;padding:13px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;margin-top:14px;transition:all .3s;}
+.davi-btn:hover{background:#ffe8e8;}
+
+/* Order summary in modal */
+.order-summary{background:var(--bg2);border-radius:12px;padding:20px;margin-bottom:24px;}
+.os-title{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.os-item{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;}
+.os-item span{color:var(--muted);}
+.os-divider{height:1px;background:var(--border);margin:10px 0;}
+.os-total{display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+.os-total span{color:var(--rose);}
+
+/* Modal actions */
+.modal-actions{display:flex;gap:12px;margin-top:24px;}
+.btn-back{flex:1;background:var(--bg2);color:var(--ink);border:none;padding:14px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-back:hover{background:var(--border);}
+.btn-pay{flex:2;background:var(--rose);color:#fff;border:none;padding:14px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-pay:hover{background:var(--rose-dk);transform:translateY(-1px);box-shadow:0 8px 24px rgba(232,99,74,.35);}
+.btn-pay:disabled{background:var(--muted);cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* Success screen */
+.success-screen{text-align:center;padding:20px 0;}
+.success-icon{font-size:72px;margin-bottom:20px;animation:pop .5s cubic-bezier(.36,.07,.19,.97);}
+@keyframes pop{0%{transform:scale(0);}80%{transform:scale(1.1);}100%{transform:scale(1);}}
+.success-screen h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:10px;}
+.success-screen p{font-size:14px;color:var(--muted);line-height:1.7;max-width:340px;margin:0 auto 28px;}
+.order-num{background:var(--rose-lt);border:1px solid var(--rose);border-radius:10px;padding:12px 20px;font-size:13px;margin-bottom:24px;display:inline-block;}
+.order-num strong{color:var(--rose);font-family:'Playfair Display',serif;font-size:16px;}
+.btn-continue{background:var(--rose);color:#fff;border:none;padding:14px 36px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-continue:hover{background:var(--rose-dk);}
+
+/* Toast */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:500;z-index:700;transition:transform .4s cubic-bezier(.32,.72,0,1);white-space:nowrap;display:flex;align-items:center;gap:8px;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast-icon{font-size:16px;}
+
+/* PROMO BANNER */
+.promo-banner{background:linear-gradient(135deg,var(--ink),#2a2018);border-radius:20px;padding:48px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;margin:20px 0 60px;overflow:hidden;position:relative;}
+.promo-banner::before{content:'';position:absolute;right:-40px;top:-40px;width:280px;height:280px;background:radial-gradient(circle,rgba(232,99,74,.2),transparent 70%);}
+.promo-tag{display:inline-block;background:var(--rose);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:16px;}
+.promo-title{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);font-weight:700;color:#fff;line-height:1.15;margin-bottom:10px;}
+.promo-title em{font-style:italic;color:var(--gold);}
+.promo-sub{font-size:14px;color:rgba(255,255,255,.6);max-width:400px;line-height:1.7;}
+.promo-cta{background:var(--rose);color:#fff;border:none;padding:14px 32px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:all .3s;}
+.promo-cta:hover{background:var(--rose-dk);}
+
+/* HIDDEN / VISIBLE */
+.pay-form{display:none;}
+.pay-form.active{display:block;}
+.hidden{display:none!important;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 40px 32px;margin-top:80px;}
+.footer-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-brand .f-logo{font-family:'Playfair Display',serif;font-size:30px;font-style:italic;color:#fff;margin-bottom:14px;}
+.footer-brand .f-logo span{color:var(--rose);}
+.footer-brand p{font-size:13px;line-height:1.8;max-width:240px;}
+.f-col h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:18px;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.f-col ul a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s;}
+.f-col ul a:hover{color:var(--rose);}
+.footer-bottom{max-width:1240px;margin:0 auto;border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .nav-cats{display:none;}
+  .hero{grid-template-columns:1fr;padding:60px 20px;gap:36px;}
+  .hero-visual{grid-template-columns:1fr 1fr;}
+  main{padding:40px 20px;}
+  .feat-strip{grid-template-columns:1fr 1fr;}
+  .feat-item:nth-child(2){border-right:none;}
+  .feat-item:nth-child(3){border-top:1px solid var(--border);}
+  .feat-item:nth-child(4){border-top:1px solid var(--border);border-right:none;}
+  .promo-banner{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cart-sidebar{width:100%;}
+  .pay-methods{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🛒</span>
+  <span id="toast-msg">Producto agregado</span>
+</div>
+
+<!-- CART OVERLAY & SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-hdr">
+    <h2>Tu Carrito <span id="cart-badge-hdr"></span></h2>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <div class="e-icon">🛍️</div>
+      <p>Tu carrito está vacío</p>
+      <small>¡Agrega productos y empieza a comprar!</small>
+    </div>
+  </div>
+  <div class="cart-ftr" id="cartFtr" style="display:none">
+    <div class="cart-totals">
+      <div class="cart-row"><span>Subtotal</span><span id="subtotal">$0</span></div>
+      <div class="cart-row"><span>Envío</span><span style="color:var(--green)">Gratis 🎉</span></div>
+      <div class="cart-row total"><span>Total</span><span id="total-price">$0</span></div>
+    </div>
+    <button class="checkout-btn" onclick="openPayment()">Pagar Ahora →</button>
+    <div class="pay-icons">
+      <span class="pay-icon-sm">Nequi</span>
+      <span class="pay-icon-sm">Bancolombia</span>
+      <span class="pay-icon-sm">PSE</span>
+      <span class="pay-icon-sm">Daviplata</span>
+      <span class="pay-icon-sm">Visa</span>
+    </div>
+  </div>
+</aside>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal" id="payModalInner">
+
+    <!-- STEP 1: Method selection -->
+    <div id="step1">
+      <div class="modal-hdr">
+        <div>
+          <h2>Método de Pago</h2>
+          <p>Elige cómo quieres pagar tu pedido</p>
+        </div>
+        <button class="close-btn" onclick="closePayment()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="steps">
+          <div class="step active"><div class="step-circle">1</div><div class="step-label">Método</div></div>
+          <div class="step" id="s2"><div class="step-circle">2</div><div class="step-label">Datos</div></div>
+          <div class="step" id="s3"><div class="step-circle">3</div><div class="step-label">Confirmar</div></div>
+        </div>
+        <div class="order-summary">
+          <div class="os-title">Resumen del Pedido</div>
+          <div id="modal-items"></div>
+          <div class="os-divider"></div>
+          <div class="os-total"><span>Total</span><span id="modal-total">$0</span></div>
+        </div>
+        <div class="pay-methods">
+          <div class="pay-method pm-nequi" onclick="selectMethod('nequi',this)">
+            <div class="pm-top"><div class="pm-logo">Nq</div><div><div class="pm-name">Nequi</div><div class="pm-sub">Pago instantáneo</div></div></div>
+          </div>
+          <div class="pay-method pm-bancolombia" onclick="selectMethod('bancolombia',this)">
+            <div class="pm-top"><div class="pm-logo">BC</div><div><div class="pm-name">Bancolombia</div><div class="pm-sub">Transferencia segura</div></div></div>
+          </div>
+          <div class="pay-method pm-daviplata" onclick="selectMethod('daviplata',this)">
+            <div class="pm-top"><div class="pm-logo">Dv</div><div><div class="pm-name">Daviplata</div><div class="pm-sub">Billetera digital</div></div></div>
+          </div>
+          <div class="pay-method pm-pse" onclick="selectMethod('pse',this)">
+            <div class="pm-top"><div class="pm-logo">PSE</div><div><div class="pm-name">PSE</div><div class="pm-sub">Débito bancario</div></div></div>
+          </div>
+          <div class="pay-method pm-card" onclick="selectMethod('card',this)">
+            <div class="pm-top"><div class="pm-logo">💳</div><div><div class="pm-name">Tarjeta</div><div class="pm-sub">Crédito / Débito</div></div></div>
+          </div>
+          <div class="pay-method pm-efectivo" onclick="selectMethod('efectivo',this)">
+            <div class="pm-top"><div class="pm-logo">💵</div><div><div class="pm-name">Efecty</div><div class="pm-sub">Pago en efectivo</div></div></div>
+          </div>
+        </div>
+        <button class="btn-pay" id="btnStep1" disabled onclick="goStep2()">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Data input -->
+    <div id="step2" class="hidden">
+      <div class="modal-hdr">
+        <div><h2>Datos de Pago</h2><p>Ingresa tu información</p></div>
+        <button class="close-btn" onclick="closePayment()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="steps">
+          <div class="step done"><div class="step-circle">✓</div><div class="step-label">Método</div></div>
+          <div class="step active"><div class="step-circle">2</div><div class="step-label">Datos</div></div>
+          <div class="step" id="s3b"><div class="step-circle">3</div><div class="step-label">Confirmar</div></div>
+        </div>
+
+        <!-- Nequi -->
+        <div class="pay-form" id="form-nequi">
+          <div class="nequi-box">
+            <div class="n-icon">🔮</div>
+            <h3>Pagar con Nequi</h3>
+            <p>Ingresa tu número de celular registrado en Nequi. Recibirás una notificación push para confirmar el pago.</p>
+            <input class="nequi-phone" type="tel" placeholder="📱 300 000 0000" maxlength="14">
+          </div>
+          <div class="form-row full">
+            <div class="field">
+              <label>Nombre Completo</label>
+              <input type="text" placeholder="María García">
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="field">
+              <label>Dirección de Envío</label>
+              <input type="text" placeholder="Calle 80 #45-12, Apto 301">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Ciudad</label>
+              <input type="text" placeholder="Medellín">
+            </div>
+            <div class="field">
+              <label>Departamento</label>
+              <select>
+                <option>Antioquia</option><option>Cundinamarca</option><option>Valle del Cauca</option>
+                <option>Atlántico</option><option>Santander</option><option>Bolívar</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bancolombia -->
+        <div class="pay-form" id="form-bancolombia">
+          <div class="banco-box">
+            <div class="n-icon">🏦</div>
+            <h3>Transferencia Bancolombia</h3>
+            <p>Ingresa el número de tu cuenta Bancolombia. Serás redirigido al portal seguro de Bancolombia.</p>
+            <input class="nequi-phone" style="background:rgba(0,0,0,.1);border-color:rgba(0,0,0,.2);color:var(--ink)" type="text" placeholder="🏦 Número de cuenta">
+          </div>
+          <div class="form-row full">
+            <div class="field"><label>Nombre Completo</label><input type="text" placeholder="Juan Pérez"></div>
+          </div>
+          <div class="form-row full">
+            <div class="field"><label>Dirección de Envío</label><input type="text" placeholder="Av. El Dorado #68B-31"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Ciudad</label><input type="text" placeholder="Bogotá"></div>
+            <div class="field"><label>Departamento</label><select><option>Cundinamarca</option><option>Antioquia</option><option>Valle del Cauca</option><option>Atlántico</option></select></div>
+          </div>
+        </div>
+
+        <!-- Daviplata -->
+        <div class="pay-form" id="form-daviplata">
+          <div class="davi-box">
+            <div class="n-icon">❤️</div>
+            <h3>Pagar con Daviplata</h3>
+            <p>Ingresa tu número de celular registrado en Daviplata. Confirma el pago desde tu app.</p>
+            <input class="davi-input" type="tel" placeholder="📱 310 000 0000" maxlength="14">
+          </div>
+          <div class="form-row full">
+            <div class="field"><label>Nombre Completo</label><input type="text" placeholder="Ana López"></div>
+          </div>
+          <div class="form-row full">
+            <div class="field"><label>Dirección de Envío</label><input type="text" placeholder="Carrera 15 #93-47"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Ciudad</label><input type="text" placeholder="Cali"></div>
+            <div class="field"><label>Departamento</label><select><option>Valle del Cauca</option><option>Cundinamarca</option><option>Antioquia</option><option>Atlántico</option></select></div>
+          </div>
+        </div>
+
+        <!-- PSE -->
+        <div class="pay-form" id="form-pse">
+          <div class="form-row full">
+            <div class="field"><label>Banco</label>
+              <select>
+                <option>Selecciona tu banco...</option>
+                <option>Bancolombia</option><option>Banco de Bogotá</option>
+                <option>Davivienda</option><option>BBVA Colombia</option>
+                <option>Banco Popular</option><option>Scotiabank Colpatria</option>
+                <option>AV Villas</option><option>Banco de Occidente</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Tipo de Persona</label><select><option>Natural</option><option>Jurídica</option></select></div>
+            <div class="field"><label>Tipo de Documento</label><select><option>Cédula</option><option>NIT</option><option>Pasaporte</option></select></div>
+          </div>
+          <div class="form-row full"><div class="field"><label>Número de Documento</label><input type="text" placeholder="1234567890"></div></div>
+          <div class="form-row full"><div class="field"><label>Nombre Completo</label><input type="text" placeholder="Carlos Rodríguez"></div></div>
+          <div class="form-row full"><div class="field"><label>Dirección de Envío</label><input type="text" placeholder="Calle 34 #56-12"></div></div>
+          <div class="form-row">
+            <div class="field"><label>Ciudad</label><input type="text" placeholder="Barranquilla"></div>
+            <div class="field"><label>Departamento</label><select><option>Atlántico</option><option>Cundinamarca</option><option>Antioquia</option></select></div>
+          </div>
+        </div>
+
+        <!-- Tarjeta -->
+        <div class="pay-form" id="form-card">
+          <div class="form-row full"><div class="field"><label>Número de Tarjeta</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"></div></div>
+          <div class="form-row">
+            <div class="field"><label>Vencimiento</label><input type="text" placeholder="MM/AA" maxlength="5"></div>
+            <div class="field"><label>CVV</label><input type="text" placeholder="123" maxlength="4"></div>
+          </div>
+          <div class="form-row full"><div class="field"><label>Nombre en la Tarjeta</label><input type="text" placeholder="MARIA GARCIA"></div></div>
+          <div class="form-row full"><div class="field"><label>Cuotas</label><select><option>1 cuota sin interés</option><option>3 cuotas</option><option>6 cuotas</option><option>12 cuotas</option><option>24 cuotas</option></select></div></div>
+          <div class="form-row full"><div class="field"><label>Dirección de Envío</label><input type="text" placeholder="Dirección completa"></div></div>
+          <div class="form-row"><div class="field"><label>Ciudad</label><input type="text" placeholder="Ciudad"></div><div class="field"><label>Departamento</label><select><option>Cundinamarca</option><option>Antioquia</option><option>Valle del Cauca</option></select></div></div>
+        </div>
+
+        <!-- Efecty -->
+        <div class="pay-form" id="form-efectivo">
+          <div style="background:var(--bg2);border-radius:14px;padding:24px;margin-bottom:20px;text-align:center;">
+            <div style="font-size:48px;margin-bottom:12px;">💵</div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:8px;">Pago en Efecty</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.7;">Genera tu referencia de pago y págala en cualquier punto Efecty del país. Tienes 24 horas para realizarlo.</p>
+          </div>
+          <div class="form-row full"><div class="field"><label>Nombre Completo</label><input type="text" placeholder="Tu nombre completo"></div></div>
+          <div class="form-row full"><div class="field"><label>Cédula de Ciudadanía</label><input type="text" placeholder="1234567890"></div></div>
+          <div class="form-row full"><div class="field"><label>Correo Electrónico</label><input type="email" placeholder="correo@ejemplo.com"></div></div>
+          <div class="form-row full"><div class="field"><label>Dirección de Envío</label><input type="text" placeholder="Dirección completa"></div></div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-back" onclick="goBack()">← Volver</button>
+          <button class="btn-pay" onclick="goStep3()">Confirmar →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Confirm -->
+    <div id="step3" class="hidden">
+      <div class="modal-hdr">
+        <div><h2>Confirmar Pago</h2><p>Revisa tu pedido antes de pagar</p></div>
+        <button class="close-btn" onclick="closePayment()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="steps">
+          <div class="step done"><div class="step-circle">✓</div><div class="step-label">Método</div></div>
+          <div class="step done"><div class="step-circle">✓</div><div class="step-label">Datos</div></div>
+          <div class="step active"><div class="step-circle">3</div><div class="step-label">Confirmar</div></div>
+        </div>
+        <div class="order-summary">
+          <div class="os-title">Resumen Final</div>
+          <div id="confirm-items"></div>
+          <div class="os-divider"></div>
+          <div class="os-item"><span>Envío</span><span style="color:var(--green);font-weight:500">Gratis 🎉</span></div>
+          <div class="os-divider"></div>
+          <div class="os-total"><span>Total a Pagar</span><span id="confirm-total">$0</span></div>
+        </div>
+        <div style="background:var(--rose-lt);border:1px solid var(--rose);border-radius:12px;padding:16px 20px;margin-bottom:20px;font-size:13px;color:var(--rose-dk);line-height:1.6;">
+          🔒 Pago 100% seguro. Tus datos están cifrados con SSL de 256 bits.
+        </div>
+        <div class="modal-actions">
+          <button class="btn-back" onclick="goStep2Direct()">← Volver</button>
+          <button class="btn-pay" onclick="processPayment()">✓ Pagar Ahora</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="stepSuccess" class="hidden">
+      <div class="modal-body" style="padding-top:40px;">
+        <div class="success-screen">
+          <div class="success-icon">🎉</div>
+          <h2>¡Pago Exitoso!</h2>
+          <p>Tu pedido ha sido confirmado. Recibirás un correo con los detalles y el seguimiento de tu envío.</p>
+          <div class="order-num">Pedido # <strong id="order-number"></strong></div>
+          <br>
+          <button class="btn-continue" onclick="finishPurchase()">Seguir Comprando</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">🚚 Envío gratis en compras mayores a <span>$80.000 COP</span> · Paga con Nequi, Bancolombia, PSE y más</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lum<span>è</span></div>
+  <ul class="nav-cats">
+    <li><button class="active" onclick="filterCat('all',this)">Todo</button></li>
+    <li><button onclick="filterCat('peluche',this)">Peluches</button></li>
+    <li><button onclick="filterCat('belleza',this)">Belleza</button></li>
+    <li><button onclick="filterCat('termo',this)">Termos</button></li>
+    <li><button onclick="filterCat('hogar',this)">Hogar</button></li>
+    <li><button onclick="filterCat('accesorios',this)">Accesorios</button></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" placeholder="Buscar productos..." oninput="searchProducts(this.value)">
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒
+      <span class="cart-count" id="cartCount" style="display:none">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">✨ Nueva Temporada 2025</div>
+    <h1 class="hero-title">Todo lo que<br>amas, en un <em>solo lugar</em></h1>
+    <p class="hero-sub">Peluches adorables, herramientas de belleza de alta gama, termos premium y mucho más. Envíos a todo Colombia.</p>
+    <div class="hero-btns">
+      <button class="btn-fill" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver Catálogo</button>
+      <button class="btn-outline">Nuestras Ofertas</button>
+    </div>
+    <div class="hero-badges">
+      <div class="h-badge"><strong>+2.400</strong><span>Clientes felices</span></div>
+      <div class="h-badge"><strong>4.9★</strong><span>Calificación</span></div>
+      <div class="h-badge"><strong>24h</strong><span>Despacho</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card featured">
+      <span class="emoji">🧸</span>
+      <div>
+        <p>Más vendido</p>
+        <strong>Osito Jumbo XL</strong>
+      </div>
+    </div>
+    <div class="hero-card">
+      <span class="emoji">🌀</span>
+      <p>Belleza</p>
+      <strong>Rizadores Pro</strong>
+    </div>
+    <div class="hero-card">
+      <span class="emoji">☕</span>
+      <p>Termos</p>
+      <strong>24h Caliente</strong>
+    </div>
+    <div class="hero-card">
+      <span class="emoji">🕯️</span>
+      <p>Hogar</p>
+      <strong>Ambiente Zen</strong>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-item">ENVÍO GRATIS <span class="tick-sep">✦</span></span>
+    <span class="tick-item">PAGA CON NEQUI <span class="tick-sep">✦</span></span>
+    <span class="tick-item">BANCOLOMBIA <span class="tick-sep">✦</span></span>
+    <span class="tick-item">DAVIPLATA <span class="tick-sep">✦</span></span>
+    <span class="tick-item">EFECTY <span class="tick-sep">✦</span></span>
+    <span class="tick-item">GARANTÍA 30 DÍAS <span class="tick-sep">✦</span></span>
+    <span class="tick-item">+2.400 CLIENTES <span class="tick-sep">✦</span></span>
+    <span class="tick-item">ENVÍO GRATIS <span class="tick-sep">✦</span></span>
+    <span class="tick-item">PAGA CON NEQUI <span class="tick-sep">✦</span></span>
+    <span class="tick-item">BANCOLOMBIA <span class="tick-sep">✦</span></span>
+    <span class="tick-item">DAVIPLATA <span class="tick-sep">✦</span></span>
+    <span class="tick-item">EFECTY <span class="tick-sep">✦</span></span>
+    <span class="tick-item">GARANTÍA 30 DÍAS <span class="tick-sep">✦</span></span>
+    <span class="tick-item">+2.400 CLIENTES <span class="tick-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- FEATURES STRIP -->
+  <div class="feat-strip reveal">
+    <div class="feat-item"><div class="feat-icon">🚚</div><div class="feat-title">Envío Rápido</div><p class="feat-txt">Despacho en 24 horas hábiles a todo Colombia</p></div>
+    <div class="feat-item"><div class="feat-icon">🔒</div><div class="feat-title">Pago Seguro</div><p class="feat-txt">Nequi, Bancolombia, PSE, Daviplata y tarjetas</p></div>
+    <div class="feat-item"><div class="feat-icon">↩️</div><div class="feat-title">30 Días Devolución</div><p class="feat-txt">Sin preguntas, si no queda satisfecho te devolvemos</p></div>
+    <div class="feat-item"><div class="feat-icon">💬</div><div class="feat-title">Soporte 24/7</div><p class="feat-txt">WhatsApp, Instagram y chat en línea siempre activos</p></div>
+  </div>
+
+  <!-- CATALOG -->
+  <section id="catalogo" class="reveal">
+    <div class="s-head">
+      <div>
+        <p class="s-tag">Catálogo</p>
+        <h2 class="s-title">Todos los <em>Productos</em></h2>
+      </div>
+      <a href="#" class="s-link">Ver todo →</a>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" onclick="filterCat('all',this)">🛍️ Todos</button>
+      <button class="filter-btn" onclick="filterCat('peluche',this)">🧸 Peluches</button>
+      <button class="filter-btn" onclick="filterCat('belleza',this)">💄 Belleza</button>
+      <button class="filter-btn" onclick="filterCat('termo',this)">☕ Termos</button>
+      <button class="filter-btn" onclick="filterCat('hogar',this)">🏠 Hogar</button>
+      <button class="filter-btn" onclick="filterCat('accesorios',this)">👜 Accesorios</button>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner reveal">
+    <div>
+      <span class="promo-tag">🔥 Oferta Especial</span>
+      <h2 class="promo-title">2x1 en todos los<br><em>peluches seleccionados</em></h2>
+      <p class="promo-sub">Solo por esta semana. Regala amor, lleva dos y paga uno. Aplica para línea básica de peluches.</p>
+    </div>
+    <button class="promo-cta" onclick="filterCat('peluche',document.querySelector('[onclick=\"filterCat(\'peluche\',this)\"]'))">Ver Peluches →</button>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="f-logo">Lum<span>è</span></div>
+      <p>Tu tienda de confianza en Colombia. Productos de calidad con los mejores métodos de pago nacionales.</p>
+    </div>
+    <div class="f-col"><h4>Tienda</h4><ul><li><a href="#">Peluches</a></li><li><a href="#">Belleza</a></li><li><a href="#">Termos</a></li><li><a href="#">Hogar</a></li></ul></div>
+    <div class="f-col"><h4>Ayuda</h4><ul><li><a href="#">Envíos</a></li><li><a href="#">Devoluciones</a></li><li><a href="#">Garantía</a></li><li><a href="#">WhatsApp</a></li></ul></div>
+    <div class="f-col"><h4>Legal</h4><ul><li><a href="#">Términos</a></li><li><a href="#">Privacidad</a></li><li><a href="#">Cookies</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Lumè. Hecho con ❤️ en Colombia.</span>
+    <span>🇨🇴 Envíos nacionales</span>
+  </div>
+</footer>
+
+<script>
+// ── PRODUCTS DATA ──
+const products = [
+  { id:1, name:"Osito Peluche Jumbo", cat:"peluche", emoji:"🧸", desc:"50 cm, súper suave, lavable a máquina", price:68000, oldPrice:85000, stars:"★★★★★", badge:"sale", rating:4.9 },
+  { id:2, name:"Peluche Unicornio", cat:"peluche", emoji:"🦄", desc:"35 cm, colores pastel, brillantina", price:45000, stars:"★★★★★", badge:"new", rating:5.0 },
+  { id:3, name:"Conejito de Tela", cat:"peluche", emoji:"🐰", desc:"25 cm, edición limitada primavera", price:38000, stars:"★★★★☆", rating:4.7 },
+  { id:4, name:"Peluche Panda XL", cat:"peluche", emoji:"🐼", desc:"60 cm, bambú ecológico, certificado", price:79000, oldPrice:95000, stars:"★★★★★", badge:"sale", rating:4.8 },
+  { id:5, name:"Rizador Profesional 32mm", cat:"belleza", emoji:"🌀", desc:"Cerámica turmalina, ionizador, 230°C", price:189000, oldPrice:240000, stars:"★★★★★", badge:"sale", rating:4.9 },
+  { id:6, name:"Plancha de Cabello Pro", cat:"belleza", emoji:"💇", desc:"Titanio flotante, calentamiento 15 seg", price:145000, stars:"★★★★☆", badge:"new", rating:4.6 },
+  { id:7, name:"Set Rizadores 3 en 1", cat:"belleza", emoji:"✨", desc:"Barril 19, 25 y 32mm incluidos", price:210000, stars:"★★★★★", rating:4.9 },
+  { id:8, name:"Secadora Difusora Ionic", cat:"belleza", emoji:"💨", desc:"2400W, tecnología cold shot", price:165000, oldPrice:198000, stars:"★★★★☆", badge:"sale", rating:4.7 },
+  { id:9, name:"Termo Clásico 500ml", cat:"termo", emoji:"☕", desc:"Acero 18/8, 24h caliente, 36h frío", price:89000, stars:"★★★★★", badge:"new", rating:5.0 },
+  { id:10, name:"Termo Trail 750ml", cat:"termo", emoji:"🏔️", desc:"Boca ancha, tapa antigoteo, outdoor", price:115000, stars:"★★★★★", rating:4.8 },
+  { id:11, name:"Termo Luxe 1L Premium", cat:"termo", emoji:"🌟", desc:"Edición especial, acero mate premium", price:145000, oldPrice:175000, stars:"★★★★★", badge:"sale", rating:4.9 },
+  { id:12, name:"Vela Aromática Zen", cat:"hogar", emoji:"🕯️", desc:"Cera de soya, 50h de duración, lavanda", price:35000, stars:"★★★★★", badge:"new", rating:5.0 },
+  { id:13, name:"Set Toallas Premium", cat:"hogar", emoji:"🛁", desc:"Algodón 600g, juego x3 piezas", price:58000, stars:"★★★★☆", rating:4.6 },
+  { id:14, name:"Difusor de Aromas", cat:"hogar", emoji:"🌸", desc:"Ultrasónico, 7 colores LED, 400ml", price:75000, oldPrice:90000, stars:"★★★★★", badge:"sale", rating:4.8 },
+  { id:15, name:"Bolso Tote Canvas", cat:"accesorios", emoji:"👜", desc:"Tela canvas 100%, personalizable", price:42000, stars:"★★★★☆", badge:"new", rating:4.7 },
+  { id:16, name:"Cartera Minimalista", cat:"accesorios", emoji:"💼", desc:"Cuero vegano, 6 compartimentos", price:68000, stars:"★★★★★", rating:4.9 },
+];
+
+let cart = [];
+let selectedMethod = null;
+let wishlist = new Set();
+
+// ── RENDER PRODUCTS ──
+function renderProducts(list) {
+  const grid = document.getElementById('prodGrid');
+  if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)"><div style="font-size:48px;margin-bottom:16px">🔍</div><p>No encontramos productos. Intenta con otro filtro.</p></div>';return;}
+  grid.innerHTML = list.map(p=>`
+    <div class="prod-card" data-cat="${p.cat}" data-id="${p.id}">
+      <div class="prod-img" style="background:${bgFor(p.cat)}">
+        ${p.badge==='new'?'<span class="badge-new">Nuevo</span>':p.badge==='sale'?'<span class="badge-sale">Oferta</span>':''}
+        <button class="wishlist ${wishlist.has(p.id)?'active':''}" onclick="toggleWish(${p.id},this)" title="Favorito">${wishlist.has(p.id)?'❤️':'🤍'}</button>
+        <span style="font-size:72px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.12))">${p.emoji}</span>
+        <div class="prod-overlay"><button class="q-add" onclick="addToCart(${p.id})">+ Agregar</button></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">${catLabel(p.cat)}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-desc">${p.desc}</div>
+        <div class="prod-foot">
+          <div><span class="prod-price">${fmt(p.price)}</span>${p.oldPrice?`<span class="prod-price-old">${fmt(p.oldPrice)}</span>`:''}</div>
+          <div class="prod-stars">${p.stars}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function bgFor(cat){
+  return {peluche:'#fce8ef',belleza:'#e8f0fc',termo:'#fef3e8',hogar:'#eafce8',accesorios:'#f3e8fc'}[cat]||'#f5f2ed';
+}
+function catLabel(cat){
+  return {peluche:'🧸 Peluches',belleza:'💄 Belleza',termo:'☕ Termos',hogar:'🏠 Hogar',accesorios:'👜 Accesorios'}[cat]||cat;
+}
+function fmt(n){return new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',minimumFractionDigits:0}).format(n);}
+
+renderProducts(products);
+
+// ── FILTERS ──
+function filterCat(cat, btn) {
+  document.querySelectorAll('.filter-btn,.nav-cats button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const list = cat==='all' ? products : products.filter(p=>p.cat===cat);
+  renderProducts(list);
+}
+function searchProducts(q) {
+  const lower = q.toLowerCase();
+  renderProducts(q ? products.filter(p=>p.name.toLowerCase().includes(lower)||p.desc.toLowerCase().includes(lower)||catLabel(p.cat).toLowerCase().includes(lower)) : products);
+}
+
+// ── WISHLIST ──
+function toggleWish(id, btn) {
+  if(wishlist.has(id)){wishlist.delete(id);btn.textContent='🤍';btn.classList.remove('active');}
+  else{wishlist.add(id);btn.textContent='❤️';btn.classList.add('active');}
+  event.stopPropagation();
+}
+
+// ── CART ──
+function addToCart(id) {
+  const p = products.find(x=>x.id===id);
+  const ex = cart.find(x=>x.id===id);
+  if(ex) ex.qty++;
+  else cart.push({...p, qty:1});
+  updateCart();
+  showToast(`${p.emoji} ${p.name} agregado`);
+}
+
+function updateCart() {
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  const countEl = document.getElementById('cartCount');
+  countEl.textContent = count;
+  countEl.style.display = count>0?'flex':'none';
+  document.getElementById('subtotal').textContent = fmt(total);
+  document.getElementById('total-price').textContent = fmt(total);
+  document.getElementById('cartFtr').style.display = cart.length>0?'block':'none';
+
+  const body = document.getElementById('cartBody');
+  if(!cart.length){
+    body.innerHTML=`<div class="cart-empty"><div class="e-icon">🛍️</div><p>Tu carrito está vacío</p><small>¡Agrega productos!</small></div>`;
+    return;
+  }
+  body.innerHTML = cart.map(i=>`
+    <div class="cart-item">
+      <div class="ci-img">${i.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${i.name}</div>
+        <div class="ci-cat">${catLabel(i.cat)}</div>
+        <div class="ci-controls">
+          <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+          <span class="qty-num">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+          <button class="ci-del" onclick="removeItem(${i.id})" title="Eliminar">🗑️</button>
+        </div>
+      </div>
+      <div class="ci-price">${fmt(i.price*i.qty)}</div>
+    </div>
+  `).join('');
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) removeItem(id);
+  else updateCart();
+}
+function removeItem(id) {
+  cart = cart.filter(x=>x.id!==id);
+  updateCart();
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ── PAYMENT ──
+function openPayment() {
+  if(!cart.length) return;
+  toggleCart();
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('modal-items').innerHTML = cart.map(i=>`<div class="os-item"><span>${i.emoji} ${i.name} ×${i.qty}</span><span>${fmt(i.price*i.qty)}</span></div>`).join('');
+  document.getElementById('modal-total').textContent = fmt(total);
+  document.getElementById('confirm-items').innerHTML = document.getElementById('modal-items').innerHTML;
+  document.getElementById('confirm-total').textContent = fmt(total);
+  document.getElementById('payModal').classList.add('open');
+  // reset
+  document.getElementById('step1').classList.remove('hidden');
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step3').classList.add('hidden');
+  document.getElementById('stepSuccess').classList.add('hidden');
+  document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('selected'));
+  document.getElementById('btnStep1').disabled = true;
+  selectedMethod = null;
+}
+function closePayment() {
+  document.getElementById('payModal').classList.remove('open');
+}
+
+function selectMethod(method, el) {
+  document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedMethod = method;
+  document.getElementById('btnStep1').disabled = false;
+}
+
+function goStep2() {
+  if(!selectedMethod) return;
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+  document.querySelectorAll('.pay-form').forEach(f=>f.classList.remove('active'));
+  const form = document.getElementById('form-'+selectedMethod);
+  if(form) form.classList.add('active');
+}
+
+function goBack() {
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step1').classList.remove('hidden');
+}
+function goStep2Direct() {
+  document.getElementById('step3').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+}
+function goStep3() {
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step3').classList.remove('hidden');
+}
+function processPayment() {
+  const num = 'LM-' + Math.floor(100000+Math.random()*900000);
+  document.getElementById('order-number').textContent = num;
+  document.getElementById('step3').classList.add('hidden');
+  document.getElementById('stepSuccess').classList.remove('hidden');
+}
+function finishPurchase() {
+  cart = [];
+  updateCart();
+  closePayment();
+}
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ── CARD INPUT MASK ──
+document.addEventListener('input', e=>{
+  if(e.target.placeholder==='1234 5678 9012 3456'){
+    let v=e.target.value.replace(/\D/g,'').substring(0,16);
+    e.target.value=v.replace(/(.{4})/g,'$1 ').trim();
+  }
+  if(e.target.placeholder==='MM/AA'){
+    let v=e.target.value.replace(/\D/g,'').substring(0,4);
+    if(v.length>2)v=v.substring(0,2)+'/'+v.substring(2);
+    e.target.value=v;
+  }
+});
+</script>
+</body>
+</html>
